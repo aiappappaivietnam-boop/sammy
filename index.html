@@ -40,6 +40,9 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:600;padding:0;mar
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
 label{display:block;font-size:14px;color:var(--mut)}
 input,select,textarea{display:block;width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid light-dark(#8d8ea6,#6c6f9c);border-radius:8px;padding:9px 12px;margin-top:4px}
+select{appearance:none;padding-right:36px;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237476a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+@media(max-width:480px){.g:has(select){grid-template-columns:1fr}}
+@media(forced-colors:active){select{appearance:auto;background-image:none}}
 input:hover,select:hover,textarea:hover{border-color:var(--blue)}
 input[aria-invalid=true]{border-color:var(--red);border-width:2px}
 textarea{min-height:260px;resize:vertical;line-height:1.65}
@@ -92,7 +95,7 @@ dl{margin:10px 0 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:
 <path d="M-3000 182H4000v40H-3000z" fill="#0f1870"/><path d="M40 194h60M150 200h80M262 192h44M372 198h70M480 192h50" stroke="#6f84ff" stroke-width="3" stroke-linecap="round"/></svg></div></div>
 <div class="band"><div class="in"><div class="two" style="margin-top:0"><form class="box" id="scores">
 <fieldset><legend>Kế hoạch</legend><div class="g">
-<label>Năm nhập học<select id="cyc"><option value="2027">2027 (đang mở đơn)</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select></label>
+<label>Năm nhập học<select id="cyc"><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select></label>
 <label>Hệ đang học<select id="sys"><option value="anh">Anh, có lớp 13</option><option value="vn">Việt Nam, lớp 12</option></select></label></div></fieldset>
 <fieldset><legend>Điểm trung bình, thang 10</legend><div class="g">
 <label><span id="l10"></span><input id="g10" inputmode="decimal" data-r="0,10"></label>
