@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Sổ tay vào đại học</title>
+<meta name="claude:search" content="Ứng dụng tiếng Việt giúp học sinh chuẩn bị vào University of Sydney và Singapore Management University. Nhập GPA, A-Level, IELTS, SAT để biết đạt hay thiếu theo ngành; có học bổng, so sánh trường khác, trang học bổng RMIT, thư viện bài thi, danh sách hồ sơ và lịch hạn nộp. Giao diện xanh lam đậm và cam đào có minh họa. Còn gọi là bảng theo dõi tuyển sinh, college application tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0f22);--ink:light-dark(#14152b,#f3f1ff);--mut:light-dark(#5a5b73,#b3b4d0);--line:light-dark(#e2e1ec,#2c2e52);--card:light-dark(#fff,#171932);--blue:light-dark(#2438cf,#a5b2ff);--red:light-dark(#c42f12,#ff9c85);--soft:light-dark(#fff1e8,#22244a);--on:light-dark(#fff,#0e0f22);--deep:light-dark(#1d2db5,#141c78);--mid:light-dark(#4a63ee,#2c3cba);--dawn:light-dark(#ffc2a3,#c9688a);--hill:light-dark(#3447d6,#1f2a9a);--step:light-dark(#15208c,#0b1050);--coral:#ff6f4e;--peach:#ffd9c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.12;font-weight:800;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:26px;line-height:1.25;font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;line-height:1.35;font-weight:600;margin:0}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--blue);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:0 max(5vw,16px);border-bottom:1px solid var(--line)}
+nav>div{display:flex;align-items:center;gap:24px;max-width:1240px;margin:auto}
+nav b{flex:none;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}nav b svg{width:30px;height:30px}
+nav .tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{flex:none;color:var(--mut);text-decoration:none;padding:16px 13px 13px;border-bottom:3px solid transparent;font-weight:500}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--coral)}
+.hero{color:#fff;position:relative;overflow:hidden;background:var(--deep)}.hero a{color:#fff}
+.hero.big{background:linear-gradient(var(--deep) 0 38%,var(--mid) 68%,var(--dawn) 92%);padding-bottom:0}
+.hero.big .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;position:relative}
+.hero.big .txt{padding-bottom:150px}
+.far{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;display:block}
+#scene{display:block;width:100%;align-self:end;overflow:visible}#scene text{font:600 18px 'Be Vietnam Pro',system-ui,sans-serif}
+.hero.s .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,22vw,230px);gap:20px;align-items:center}
+.hero.s{padding-block:clamp(24px,3vw,40px)}.hero.s svg{width:100%;display:block;overflow:visible}
+.hero.w .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero.w{padding-bottom:0}.hero.w svg{align-self:end}@media(max-width:700px){.hero.w .in{grid-template-columns:minmax(0,1fr)}}
+.box h2+p{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1240px;margin:auto}
+.facts div{border-left:3px solid var(--coral);padding-left:14px}.facts strong{display:block;font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;margin-top:24px;align-items:start}
+.box{background:var(--card);border-radius:14px;padding:26px;box-shadow:0 1px 2px #14152b1a,0 14px 40px -12px #1d2db52e}
+@media(min-width:821px){.box.res{position:sticky;top:84px}}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:600;padding:0;margin-bottom:8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mut)}
+input,select,textarea{display:block;width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid light-dark(#8d8ea6,#6c6f9c);border-radius:8px;padding:9px 12px;margin-top:4px}
+input:hover,select:hover,textarea:hover{border-color:var(--blue)}
+input[aria-invalid=true]{border-color:var(--red);border-width:2px}
+textarea{min-height:260px;resize:vertical;line-height:1.65}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button{font:inherit;font-weight:600;min-height:44px;padding:9px 18px;border:0;border-radius:8px;background:var(--blue);color:var(--on);cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button.q{background:none;color:var(--blue);padding:8px 10px}
+button.f{background:var(--soft);color:var(--ink);font-weight:500;border-radius:22px}button.f[aria-pressed=true]{background:var(--blue);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sm{font-size:14px;color:var(--mut)}.err{color:var(--red);font-size:14px;min-height:21px}
+.verdict{font-size:clamp(18px,2vw,21px);font-weight:500;line-height:1.45;margin:14px 0 0;max-width:44ch}
+.crit{padding:16px 0;border-top:1px solid var(--line)}.crit:first-child{border:0;padding-top:0}
+.crit>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.crit b{font-weight:600}.st{font-weight:600;flex:none}.ok{color:var(--blue)}.no{color:var(--red)}.na{color:var(--mut)}
+.bar{position:relative;height:12px;background:var(--soft);border-radius:6px;margin:10px 0 4px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--blue);transition:width .3s}.bar i.r{background:var(--coral)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:var(--ink)}
+.need{background:var(--soft);padding:16px 18px;border-radius:10px;margin-top:14px}
+.item{border-top:1px solid var(--line);padding:18px 0}
+.item>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+.item>.row{display:flex;margin-left:-10px}
+.item .st{font-size:14px;padding:4px 12px;border-radius:16px;background:var(--soft)}.item .st.ok{background:var(--blue);color:var(--on)}
+.tag{font-size:13px;background:var(--soft);padding:2px 9px;border-radius:10px;display:inline-block;font-weight:500}
+summary{cursor:pointer;min-height:36px;padding:6px 0;color:var(--blue);font-weight:500}
+.lad{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) 96px;gap:4px 20px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.lad .bar{margin:4px 0;height:16px;border-radius:8px}.lad .bar i{border-radius:8px;min-width:8px}.lad .bar u{background:var(--coral);width:4px}.lad b{text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px}
+.cards article{border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 1px 2px #14152b1a,0 14px 40px -14px #1d2db538;display:flex;flex-direction:column}
+.cards header{padding:20px 22px;background:var(--c,#1d2db5);color:var(--t,#fff)}.cards header h3{font-size:20px;font-weight:800}
+.cards header div{font-size:14px;margin-top:4px}.cards article>div{padding:16px 22px 20px;display:flex;flex-direction:column;flex:1}.cards article a{margin-top:auto}
+dl{margin:10px 0 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 12px;font-size:15px}dt{color:var(--mut)}dd{margin:0}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);font-size:16px;cursor:pointer}
+.chk input{width:24px;height:24px;min-height:0;margin:2px 0 0;accent-color:var(--blue)}.chk span{display:block}
+.ev{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:4px 18px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.ev strong{font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}nav b span{display:none}nav .tabs{margin:0}nav>div{gap:10px}}
+@media(max-width:700px){.hero.big .in{grid-template-columns:minmax(0,1fr);gap:8px}.hero.big .txt{padding-bottom:0}#scene{width:calc(100% + max(10vw,32px));margin-inline:calc(-1*max(5vw,16px))}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.lad{grid-template-columns:minmax(0,1fr) auto}.lad .bar{grid-column:1/-1;grid-row:2}.ev{grid-template-columns:minmax(0,1fr) auto}.ev>:nth-child(2){grid-column:1/-1;grid-row:2}.box{padding:20px 18px}.hero.s .in{align-items:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav aria-label="Các phần"><div><b><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#1d2db5"/><path d="M4 12 15 7l11 5-11 5z" fill="#fff"/><path d="M9 16v5q6 4 12 0v-5l-6 3z" fill="#ffd9c4"/><path d="M25 13v7" stroke="#ff6f4e" stroke-width="2" stroke-linecap="round"/></svg><span>Sổ tay vào đại học</span></b><div class="tabs">
+<a href="#muc-tieu">Mục tiêu</a><a href="#so-sanh">So sánh</a><a href="#sat">SAT</a><a href="#bai-thi">Bài thi</a><a href="#ho-so">Hồ sơ</a><a href="#rmit">RMIT</a><a href="#lich">Lịch</a>
+</div></div></nav>
+
+<main>
+<section id="v-muc-tieu"><div class="band hero s w"><div class="in"><div style="padding-bottom:28px"><h1>Mục tiêu: Sydney và SMU</h1><p class="verdict" id="goalv" aria-live="polite"></p></div><svg viewBox="0 0 560 210" aria-hidden="true"><circle cx="284" cy="150" r="92" fill="#ff6f4e"/><circle cx="284" cy="150" r="66" fill="#ffd9c4"/>
+<path d="M20 170Q27.4 126.6 94 108Q95.48 145.2 83.64 170z" fill="#fff"/><path d="M53.300000000000004 170Q60.7 132.8 94 108Q95.48 145.2 83.64 170z" fill="#ffd9c4"/><path d="M66 170Q75.2 104.2 158 76Q159.84 132.4 145.12 170z" fill="#fff"/><path d="M107.4 170Q116.6 113.6 158 76Q159.84 132.4 145.12 170z" fill="#ffd9c4"/><path d="M128 170Q137.6 84.60000000000001 224 48Q225.92000000000002 121.19999999999999 210.56 170z" fill="#fff"/><path d="M171.2 170Q180.8 96.8 224 48Q225.92000000000002 121.19999999999999 210.56 170z" fill="#ffd9c4"/><path d="M10 168h236v14H10z" fill="#ffb797"/>
+<path d="M352 170V64h26l6 106z" fill="#fff"/><path d="M368 64h10l6 106H370z" fill="#c9cffa"/><path d="M356 78h10" stroke="#6f84ff" stroke-width="3"/><path d="M356 92h10" stroke="#6f84ff" stroke-width="3"/><path d="M356 106h10" stroke="#6f84ff" stroke-width="3"/><path d="M356 120h10" stroke="#6f84ff" stroke-width="3"/><path d="M356 134h10" stroke="#6f84ff" stroke-width="3"/><path d="M356 148h10" stroke="#6f84ff" stroke-width="3"/><path d="M412 170V64h26l6 106z" fill="#fff"/><path d="M428 64h10l6 106H430z" fill="#c9cffa"/><path d="M416 78h10" stroke="#6f84ff" stroke-width="3"/><path d="M416 92h10" stroke="#6f84ff" stroke-width="3"/><path d="M416 106h10" stroke="#6f84ff" stroke-width="3"/><path d="M416 120h10" stroke="#6f84ff" stroke-width="3"/><path d="M416 134h10" stroke="#6f84ff" stroke-width="3"/><path d="M416 148h10" stroke="#6f84ff" stroke-width="3"/><path d="M472 170V64h26l6 106z" fill="#fff"/><path d="M488 64h10l6 106H490z" fill="#c9cffa"/><path d="M476 78h10" stroke="#6f84ff" stroke-width="3"/><path d="M476 92h10" stroke="#6f84ff" stroke-width="3"/><path d="M476 106h10" stroke="#6f84ff" stroke-width="3"/><path d="M476 120h10" stroke="#6f84ff" stroke-width="3"/><path d="M476 134h10" stroke="#6f84ff" stroke-width="3"/><path d="M476 148h10" stroke="#6f84ff" stroke-width="3"/><path d="M332 64q8-18 40-18h150q30 0 38 10-8 10-30 10z" fill="#ff6f4e"/><path d="M338 58q10-12 34-12h150q30 0 38 10z" fill="#ffd9c4"/><path d="M384 46v-9M420 46v-12M456 46v-9M492 46v-12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M336 168h224v14H336z" fill="#ffb797"/>
+<path d="M-3000 182H4000v40H-3000z" fill="#0f1870"/><path d="M40 194h60M150 200h80M262 192h44M372 198h70M480 192h50" stroke="#6f84ff" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+<div class="band"><div class="in"><div class="two" style="margin-top:0"><form class="box" id="scores">
+<fieldset><legend>Kế hoạch</legend><div class="g">
+<label>Năm nhập học<select id="cyc"><option value="2027">2027 (đang mở đơn)</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select></label>
+<label>Hệ đang học<select id="sys"><option value="anh">Anh, có lớp 13</option><option value="vn">Việt Nam, lớp 12</option></select></label></div></fieldset>
+<fieldset><legend>Điểm trung bình, thang 10</legend><div class="g">
+<label><span id="l10"></span><input id="g10" inputmode="decimal" data-r="0,10"></label>
+<label><span id="l11"></span><input id="g11" inputmode="decimal" data-r="0,10"></label>
+<label><span id="l12a"></span><input id="g12a" inputmode="decimal" data-r="0,10"></label>
+<label><span id="l12"></span><input id="g12" inputmode="decimal" data-r="0,10"></label>
+<label>Toán, trung bình<input id="math" inputmode="decimal" data-r="0,10"></label></div>
+<p class="sm" id="sysnote" style="margin:8px 0 0"></p></fieldset>
+<fieldset><legend>A-Level hoặc IB</legend><div class="g"><label>A-Level, điểm 3 môn<input id="al" inputmode="decimal" data-r="0,18"></label><label>IB Diploma<input id="ib" inputmode="numeric" data-r="0,45"></label></div><p class="sm" style="margin:8px 0 0">A-Level: cộng điểm ba môn cao nhất, A* = 6, A = 5, B = 4, C = 3, D = 2, E = 1.</p></fieldset>
+<fieldset><legend>IELTS Academic</legend><div class="g">
+<label>Nghe<input id="iL" inputmode="decimal" data-r="0,9,.5"></label><label>Đọc<input id="iR" inputmode="decimal" data-r="0,9,.5"></label>
+<label>Viết<input id="iW" inputmode="decimal" data-r="0,9,.5"></label><label>Nói<input id="iS" inputmode="decimal" data-r="0,9,.5"></label>
+<label style="grid-column:span 2">Ngày thi<input id="idate" type="date"></label></div></fieldset>
+<fieldset><legend>SAT</legend><div class="g">
+<label>Reading &amp; Writing<input id="sRW" inputmode="numeric" data-r="200,800,10"></label><label>Math<input id="sM" inputmode="numeric" data-r="200,800,10"></label></div></fieldset>
+<details><summary>Thêm điểm thi trong nước</summary><div class="g">
+<label>Thi THPT, tổng /30<input id="thpt" inputmode="decimal" data-r="0,30"></label><label>HSA /150<input id="hsa" inputmode="numeric" data-r="0,150"></label></div>
+</details>
+<p class="err" id="ferr" role="alert"></p><p class="sm" id="saved" style="margin:0"></p>
+</form>
+<div style="display:grid;gap:28px"><div class="box"><h2>University of Sydney</h2><label>Ngành<select id="syc"></select></label><div id="syr" aria-live="polite"></div></div>
+<div class="box"><h2>Singapore Management University</h2><label>Ngành<select id="smc"></select></label><div id="smr" aria-live="polite"></div></div></div></div>
+<div class="two" style="margin-top:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">
+<div><h2>Học bổng Sydney</h2><div id="sysch"></div></div><div><h2>Học bổng SMU</h2><div id="smsch"></div></div>
+<div><h2>Nộp Sydney</h2><dl><dt>Vào tháng 2</dt><dd>Nộp trước 1/12 năm trước đó</dd><dt>Vào tháng 8</dt><dd>Nộp trước 29/5 cùng năm</dd><dt>Tiếng Anh</dt><dd>Có thể được miễn IELTS nếu học A-Level bằng tiếng Anh, trong vòng 5 năm trước khi nhập học. Trường không nhận IELTS Online.</dd><dt>Học phí</dt><dd>Khung 2027, mỗi năm: Business 59.100 đến 63.600 AUD, Economics và Law 59.100, Engineering và máy tính 63.600, Arts 51.700 đến 59.100. <a href="https://www.sydney.edu.au/study/fees-and-loans/international-student-tuition-fees.html">Bảng học phí</a></dd></dl><p class="sm"><a href="https://www.sydney.edu.au/study/applying/application-dates.html">Hạn nộp</a>, <a href="https://www.sydney.edu.au/study/applying/how-to-apply/international-students/english-language-requirements.html">tiếng Anh</a>, <a href="https://www.sydney.edu.au/dam/corporate/documents/study/how-to-apply/international-admission-guide.pdf">điểm đầu vào 2027</a>. Mức IELTS theo ngành lấy từ bảng quy định chung của trường, cần xem lại trên trang ngành.</p></div>
+<div><h2>Nộp SMU</h2><dl><dt>Nhận đơn</dt><dd>Giữa tháng 11 đến 19/3, nhập học tháng 8 cùng năm</dd><dt>A-Level</dt><dd>Đang học thì nộp điểm dự đoán có trường xác nhận, kèm kết quả lớp 11 và ít nhất ba môn AS</dd><dt>Môn Toán</dt><dd>Economics và Computer Science cần kết quả Toán tốt</dd><dt>Phỏng vấn</dt><dd>Phần lớn ngành phỏng vấn; Luật có thêm bài thi viết</dd><dt>Học phí</dt><dd>25.150 SGD mỗi năm cho sinh viên ASEAN có trợ cấp (Luật 27.750), kèm cam kết làm việc 3 năm cho công ty ở Singapore. Không trợ cấp: 47.700 SGD (Luật 56.150). Mức năm 2026.</dd></dl><p class="sm"><a href="https://admissions.smu.edu.sg/admissions-requirements/international-and-other-qualifications">Điều kiện</a>, <a href="https://admissions.smu.edu.sg/admissions-requirements/important-dates">lịch</a>, <a href="https://admissions.smu.edu.sg/financial-matters/tuition-fees-grant">học phí</a>.</p></div>
+</div></div></div>
+<div class="band" style="padding-top:0"><div class="in two" style="margin-top:0"><div><h2>Việc sắp tới</h2><div id="next"></div></div>
+<div><h2>Đang theo dõi</h2><div id="pins"></div></div></div></div></section>
+
+<section id="v-so-sanh" hidden><div class="band hero s"><div class="in"><div><h1>Điểm hiện có đạt ở đâu?</h1><p class="verdict" id="cmpv"></p></div><svg viewBox="14 10 172 166" aria-hidden="true"><path d="M96 24h12v146H96z" fill="#ffd9c4"/><path d="M102 24h6v146h-6z" fill="#ff6f4e" opacity=".55"/><path d="M40 36h104l20 16-20 16H40z" fill="#fff"/><path d="M164 78H62L42 94l20 16h102z" fill="#ff6f4e"/><path d="M52 118h84l16 13-16 13H52z" fill="#6f84ff"/><path d="M54 52h60M76 94h64M64 131h50" stroke="#0f1870" stroke-width="5" stroke-linecap="round"/><ellipse cx="102" cy="170" rx="52" ry="6" fill="#0f1870"/></svg></div></div>
+<div class="band"><div class="in"><div class="row" id="grp"></div>
+<div class="g" style="margin:14px 0 20px"><label>Tìm trường, ngành, học bổng<input id="q" type="search"></label><label>Kết quả<select id="fst"><option value="">Tất cả</option><option value="ok">Đạt mức tối thiểu</option><option value="no">Còn thiếu điểm</option><option value="na">Chưa đủ dữ liệu</option></select></label></div>
+<div id="cmp"></div>
+<h2 style="margin-top:36px">Thêm trường hoặc học bổng khác</h2><p class="sm">Chỉ cần điền những điều kiện trường đó có yêu cầu.</p>
+<form id="cform"><div class="g"><label>Tên<input id="c-name" required maxlength="120"></label><label>Link trang chính thức<input id="c-url" placeholder="https://"></label><label>GPA cuối cấp từ<input id="c-g12" inputmode="decimal" data-r="0,10"></label><label>IELTS từ<input id="c-ielts" inputmode="decimal" data-r="0,9,.5"></label><label>Mỗi kỹ năng từ<input id="c-band" inputmode="decimal" data-r="0,9,.5"></label><label>SAT từ<input id="c-sat" inputmode="numeric" data-r="400,1600,10"></label></div><p class="err" id="cerr" role="alert"></p><button>Thêm vào so sánh</button></form>
+</div></div></section>
+
+<section id="v-sat" hidden><div class="band hero s"><div class="in"><div><h1>Tiêu chuẩn SAT</h1><p class="verdict" id="satv"></p><p style="margin-top:12px">SMU nhận SAT từ 1350 thay cho IELTS. Sydney ghi mức SAT tham khảo từ 1200 đến 1380 tùy ngành thường gặp. Học bổng RMIT không yêu cầu SAT.</p></div><svg viewBox="14 10 172 166" aria-hidden="true"><g transform="rotate(-7 100 90)"><rect x="46" y="22" width="106" height="140" rx="6" fill="#0f1870" transform="translate(7 7)"/><rect x="46" y="22" width="106" height="140" rx="6" fill="#fff"/><path d="M60 40h48" stroke="#0f1870" stroke-width="6" stroke-linecap="round"/><circle cx="66" cy="64" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="90" cy="64" r="7.5" fill="#ff6f4e" stroke="#ff6f4e" stroke-width="2.5"/><circle cx="114" cy="64" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="138" cy="64" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="66" cy="86" r="7.5" fill="#ff6f4e" stroke="#ff6f4e" stroke-width="2.5"/><circle cx="90" cy="86" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="114" cy="86" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="138" cy="86" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="66" cy="108" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="90" cy="108" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="114" cy="108" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="138" cy="108" r="7.5" fill="#ff6f4e" stroke="#ff6f4e" stroke-width="2.5"/><circle cx="66" cy="130" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="90" cy="130" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/><circle cx="114" cy="130" r="7.5" fill="#ff6f4e" stroke="#ff6f4e" stroke-width="2.5"/><circle cx="138" cy="130" r="7.5" fill="none" stroke="#6f84ff" stroke-width="2.5"/></g><g transform="translate(150 96) rotate(38)"><rect x="-8" y="-66" width="16" height="96" fill="#ffd9c4"/><rect x="0" y="-66" width="8" height="96" fill="#ff6f4e" opacity=".5"/><rect x="-8" y="-80" width="16" height="16" rx="4" fill="#ff6f4e"/><path d="M-8 30h16L0 52z" fill="#fff"/><path d="M-3 43h6L0 52z" fill="#0f1870"/></g></svg></div></div>
+<div class="band"><div class="in"><p class="sm">Thanh đậm là khoảng điểm trường công bố hoặc được thống kê, từ 400 đến 1600. Vạch cam là điểm của bạn.</p><div id="ladder"></div>
+<div class="two" style="margin-top:40px"><div><h2>Điểm cao đến mức nào?</h2><p class="sm">Phần trăm người thi khóa 2026 có điểm bằng hoặc thấp hơn, theo <a href="https://www.larrylearns.com/blog/sat-percentiles">bảng tổng hợp phân vị</a>.</p><div id="pct"></div></div>
+<div><h2>Bài thi gồm gì</h2><dl><dt>Đọc, viết</dt><dd>54 câu, 64 phút, 200 đến 800 điểm</dd><dt>Toán</dt><dd>44 câu, 70 phút, 200 đến 800 điểm, được dùng máy tính</dd><dt>Tổng</dt><dd>400 đến 1600 điểm, thi trên máy</dd><dt>Lệ phí</dt><dd>111 USD ngoài nước Mỹ, đăng ký muộn thêm 38 USD</dd><dt>Lịch 2027</dt><dd>6/3 (đăng ký đến 19/2), 1/5 (đến 16/4), 5/6 (đến 21/5)</dd></dl><p class="sm">Lịch và phí lấy từ <a href="https://test-ninjas.com/sat-test-dates">trang tổng hợp</a>. Kiểm lại trên <a href="https://satsuite.collegeboard.org/sat/dates-deadlines">College Board</a> trước khi trả tiền.</p></div></div></div></div></section>
+
+<section id="v-bai-thi" hidden><div class="band hero s"><div class="in"><div><h1>Thư viện bài thi</h1><p class="verdict">Sydney cần học lực và tiếng Anh. SMU cần thêm một bài thi, SAT hoặc IELTS.</p></div><svg viewBox="14 10 172 166" aria-hidden="true"><ellipse cx="100" cy="166" rx="80" ry="7" fill="#0f1870"/><rect x="30" y="138" width="140" height="26" rx="4" fill="#ff6f4e"/><rect x="136" y="143" width="34" height="16" fill="#fff"/><path d="M44 138v26" stroke="#0f1870" stroke-width="3" opacity=".35"/><rect x="42" y="111" width="124" height="26" rx="4" fill="#fff"/><rect x="132" y="116" width="34" height="16" fill="#ffd9c4"/><path d="M56 111v26" stroke="#0f1870" stroke-width="3" opacity=".35"/><rect x="34" y="84" width="130" height="26" rx="4" fill="#6f84ff"/><rect x="130" y="89" width="34" height="16" fill="#fff"/><path d="M48 84v26" stroke="#0f1870" stroke-width="3" opacity=".35"/><path d="M44 58 100 34l56 24-56 24z" fill="#ffd9c4"/><path d="M100 82l56-24-56-24z" fill="#fff"/><path d="M148 61v24" stroke="#ff6f4e" stroke-width="4" stroke-linecap="round"/><circle cx="148" cy="88" r="6" fill="#ff6f4e"/></svg></div></div>
+<div class="band"><div class="in"><div class="row" id="tg" style="margin-bottom:24px"></div><div class="cards" id="tests"></div>
+<h2 style="margin-top:44px">Chứng chỉ tiếng Anh RMIT chấp nhận</h2><div id="eng"></div><p class="sm" style="margin-top:12px">Theo <a href="https://www.rmit.edu.vn/study-at-rmit/undergraduate-programs/bachelor-information-technology">trang ngành CNTT</a> và <a href="https://www.rmit.edu.vn/content/dam/rmit/vn/en/assets-for-production/documents/pdfs/study-at-rmit/scholarships/vietnam-pdf/scholarships-for-prospective-students/yeu_cau_tieng_anh_cho_chuong_trinh_hoc_bong_1.pdf">bảng tiếng Anh của RMIT</a>. TOEFL đổi sang thang 1 đến 6 từ 1/2026, mức quy đổi mới cần hỏi RMIT.</p></div></div></section>
+
+<section id="v-ho-so" hidden><div class="band hero s"><div class="in"><div><h1>Hồ sơ cần chuẩn bị</h1><p class="verdict" id="docv"></p></div><svg viewBox="14 10 172 166" aria-hidden="true"><ellipse cx="100" cy="166" rx="78" ry="7" fill="#0f1870"/><path d="M28 52q0-8 8-8h42l12 14h74q8 0 8 8v88H28z" fill="#6f84ff"/><g transform="rotate(5 110 80)"><rect x="56" y="22" width="96" height="110" rx="4" fill="#fff"/><path d="M70 42h44M70 58h66M70 72h58" stroke="#6f84ff" stroke-width="5" stroke-linecap="round"/></g><path d="M20 84h154q8 0 7 8l-9 66q-1 6-8 6H38q-7 0-8-6L20 84z" fill="#ff6f4e"/><path d="M20 84h154q8 0 7 8l-1 6H22z" fill="#ffd9c4" opacity=".5"/><circle cx="100" cy="126" r="20" fill="#fff"/><path d="m91 126 7 8 13-15" stroke="#0f1870" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="band"><div class="in"><div class="row" id="dg" style="margin-bottom:20px"></div><div class="two" style="margin-top:0"><div><h2>Giấy tờ và bài nộp</h2><div id="docs"></div></div>
+<div><h2>Bài luận cá nhân</h2><p class="sm">SMU cần bài luận khi xin học bổng. RMIT yêu cầu tiếng Anh, 300 đến 500 từ: ngành chọn và mục tiêu, kiến thức liên quan, vì sao xứng đáng, ví dụ về khả năng lãnh đạo.</p><label for="ps">Bản nháp</label><textarea id="ps"></textarea><p id="pscount" class="st" style="margin-top:8px"></p><button type="button" id="copyps" class="f">Sao chép bản nháp</button></div></div>
+<h2 style="margin-top:44px">Hoạt động cho portfolio</h2><p class="sm">Dùng cho học bổng SMU và RMIT: lãnh đạo, tình nguyện, việc làm, giải thưởng.</p><div id="acts"></div>
+<form id="aform" style="margin-top:16px"><div class="g"><label>Hoạt động hoặc giải<input id="a-name" required maxlength="160"></label><label>Vai trò<input id="a-role" maxlength="160"></label><label>Thời gian<input id="a-time" maxlength="60"></label><label>Kết quả, bằng chứng<input id="a-proof" maxlength="300"></label></div><div class="row" style="margin-top:12px"><button id="asave">Thêm hoạt động</button><button type="button" class="q" id="undo" hidden>Hoàn tác xóa</button></div></form>
+<div id="rafter"><h2 style="margin-top:44px">Sau khi RMIT chọn</h2><p>Điểm học kỳ 2 năm cuối phải từ 9,0. Gửi kết quả tốt nghiệp hoặc kết quả A-Level, IB trước hạn trong lịch. Khi học tại RMIT, giữ GPA tích lũy từ 2,0 và học đủ 36 tín chỉ mỗi học kỳ. Mỗi người chỉ giữ một học bổng học phí, theo <a href="https://www.rmit.edu.vn/assets/vn/en/assets-for-production/documents/pdfs/study-at-rmit/scholarships/english-pdf/rmit-university-vietnam-scholarship-terms-and-conditions.pdf">điều khoản học bổng</a>.</p></div>
+<button type="button" id="copysum">Sao chép tóm tắt hồ sơ</button> <span class="sm" id="copied" role="status"></span></div></div></section>
+
+<section id="v-rmit" hidden><div class="band hero big"><svg class="far" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q160 10 330 58T680 48T960 30T1200 60V130H0z" fill="var(--mid)" opacity=".75"/><path d="M0 100Q220 48 460 92T900 78T1200 96V130H0z" fill="var(--hill)"/></svg><div class="in">
+<div class="txt"><h1>Học bổng toàn phần RMIT</h1><p class="verdict" id="verdict" aria-live="polite"></p></div>
+<svg id="scene" viewBox="0 0 560 400" role="img" aria-label="Bốn bậc thang dẫn tới cổng trường, bậc nào đạt thì sáng lên"></svg></div></div>
+<div class="band" style="padding-bottom:0"><div class="facts"><div><strong>100%</strong>học phí</div><div><strong>7 suất</strong>mỗi năm</div><div><strong>9,0</strong>GPA ba năm, trở lên</div><div><strong>6,5</strong>IELTS, trở lên</div></div></div>
+<div class="band"><div class="in"><div class="two" style="margin-top:0"><div class="box res"><h2 style="margin-bottom:18px">Đối chiếu với điều kiện</h2><div id="crit"></div><div id="plan"></div></div>
+<div><h2>Mốc của RMIT</h2><div id="rnext"></div><p style="margin-top:16px">Điểm lấy từ phần <a href="#muc-tieu">Mục tiêu</a>. Các học bổng 50% của RMIT nằm trong phần <a href="#so-sanh">So sánh</a>.</p></div></div></div></div></section>
+
+<section id="v-lich" hidden><div class="band hero s"><div class="in"><div><h1>Lịch chuẩn bị</h1><p class="verdict" id="calv"></p></div><svg viewBox="14 10 172 166" aria-hidden="true"><rect x="41" y="37" width="130" height="126" rx="10" fill="#0f1870"/><rect x="34" y="30" width="130" height="126" rx="10" fill="#fff"/><path d="M34 62V40q0-10 10-10h110q10 0 10 10v22z" fill="#ff6f4e"/><path d="M64 20v22M134 20v22" stroke="#ffd9c4" stroke-width="8" stroke-linecap="round"/><rect x="48" y="76" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="75" y="76" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="102" y="76" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="129" y="76" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="48" y="101" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="75" y="101" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="102" y="101" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="129" y="101" width="19" height="17" rx="3" fill="#ff6f4e"/><rect x="48" y="126" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="75" y="126" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="102" y="126" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="129" y="126" width="19" height="17" rx="3" fill="#ffd9c4"/></svg></div></div>
+<div class="band"><div class="in"><div class="row" id="cg" style="margin-bottom:16px"></div><div id="cal"></div></div></div></section>
+</main>
+<footer class="band" style="border-top:1px solid var(--line)"><div class="in sm"><p>Số liệu tra ngày 28/12/2026. Đạt mức tối thiểu chưa có nghĩa là trúng tuyển. Luôn kiểm lại trang chính thức trước khi nộp.</p></div></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
