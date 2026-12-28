@@ -113,15 +113,23 @@ const chips=(a,on)=>a.map(x=>`<button type="button" class="f" data-c="${x}" aria
 function item(t,m,short){const c=checks(t,m),s=status(c),pin=S.pins.includes(t.id);
 return`<div class="item"><div><div><h3>${esc(t.n)} ${t.w?`<span class="tag w">${t.w}</span>`:''}</h3>${c.length?`<div class="sm">${c.map(x=>`${x.n}${x.need==null?'':' '+nf(x.need)}: <span class="${x.ok==null?'':x.ok?'ok':'no'}">${gap(x)}</span>`).join('; ')}</div>`:''}</div><span class="st ${s=='ok'?'ok':s=='no'?'no':'na'}">${STX[s]}</span></div>
 ${short?'':`<div style="display:block">${esc(t.i)} ${link(t.u,'Nguồn')}</div>`}<div class="row"><button type="button" class="q" data-pin="${esc(t.id)}" aria-pressed="${pin}">${pin?'Bỏ theo dõi':'Theo dõi'}</button>${t.own&&!short?`<button type="button" class="q" data-del="${esc(t.id)}">Xóa</button>`:''}</div></div>`}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 // Tên tiếng Việt để tìm được các ngành ghi bằng tiếng Anh.
 const VI=[['Law','luật'],['Commerce','thương mại'],['Economics','kinh tế'],['Business','kinh doanh quản trị'],['Accountancy','kế toán'],['Engineering','kỹ thuật'],['Comput','máy tính công nghệ thông tin'],['Information Systems','hệ thống thông tin'],['Software','phần mềm'],['Psychology','tâm lý'],['Nursing','điều dưỡng'],['Architecture','kiến trúc'],['Design','thiết kế'],['Social Sciences','khoa học xã hội'],['Science','khoa học'],['Arts','nhân văn']];
 function cmp(){const m=me(),A=all(),st=A.map(t=>status(checks(t,m))),n=k=>st.filter(x=>x==k).length;
 $('cmpv').textContent=n('ok')+n('no')?`Đạt mức tối thiểu ở ${n('ok')} mục, còn thiếu điểm ở ${n('no')} mục trong ${A.length} mục.`:`Có ${A.length} mục để so. Nhập điểm ở phần Mục tiêu để xem kết quả.`;
 $('grp').innerHTML=chips(['Tất cả','Sydney','SMU','RMIT','Trường khác','SAT','Điểm chuẩn THPT',...(S.custom.length?['Tự thêm']:[])],cur);
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase(),q=norm($('q').value.trim()),w=$('fst').value;
+const q=norm($('q').value.trim()),w=$('fst').value;
 const L=A.filter((t,i)=>(cur=='Tất cả'||t.g==cur)&&(!w||st[i]==w||(w=='na'&&st[i]=='info'))&&(!q||norm(t.n+' '+t.i+' '+VI.filter(([k])=>t.n.includes(k)).map(x=>x[1]).join(' ')).includes(q)));
 $('cmp').innerHTML=L.map(t=>item(t,m)).join('')||'<p>Không có mục nào khớp. Thử bỏ bớt bộ lọc.</p>';
-$('pins').innerHTML=S.pins.map(id=>A.find(t=>t.id==id)).filter(Boolean).map(t=>item(t,m,1)).join('')||'<p>Chưa có mục nào. Bấm Theo dõi ở phần <a href="#so-sanh">So sánh</a> để giữ trường hoặc học bổng bạn quan tâm ở đây.</p>'}
+$('pins').innerHTML=S.pins.map(id=>A.find(t=>t.id==id)||HB.find(t=>t.id==id)).filter(Boolean).map(t=>item(t,m,1)).join('')||'<p>Chưa có mục nào. Bấm Theo dõi ở phần <a href="#so-sanh">So sánh</a> để giữ trường hoặc học bổng bạn quan tâm ở đây.</p>'}
+
+// ---- học bổng
+let hg='Tất cả';
+function hb(){const q=norm($('hq').value.trim()),k=$('hk').value,L=HB.filter(t=>(hg=='Tất cả'||t.g==hg)&&(!k||(k=='full'?t.full:t.k==k||(t.k=='tn'&&k!='cp')))&&(!q||norm(t.n+' '+t.g+' '+t.c+' '+t.h).includes(q)));
+$('hg').innerHTML=chips(['Tất cả',...new Set(HB.map(t=>t.g))],hg);$('hbv').textContent=`${HB.length} học bổng và nguồn hỗ trợ cho ngành kỹ thuật, nhập học 2029.`;$('hn').textContent=`${L.length} mục.`;
+$('hb').innerHTML=L.map(t=>{const pin=S.pins.includes(t.id);return`<div class="item"><div><div><h3>${esc(t.s)}</h3><div>${esc(t.h3)}</div></div><span class="st ${t.full?'ok':'na'}">${t.full?'Đến 100% học phí':'Theo hoàn cảnh'}</span></div><dl><dt>Loại</dt><dd>${HBK[t.k]}</dd><dt>Được gì</dt><dd>${esc(t.c)}</dd><dt>Cần gì</dt><dd>${esc(t.h)}</dd><dt>Mốc</dt><dd>${esc(t.t)}</dd></dl><div class="row"><button type="button" class="q" data-pin="${t.id}" aria-pressed="${pin}">${pin?'Bỏ theo dõi':'Theo dõi'}</button> ${link(t.u,t.x?'Trang trường, đã đối chiếu 28/12/2026':'Trang trường')}</div></div>`}).join('')||'<p>Không có mục nào khớp. Thử bỏ bớt bộ lọc.</p>'}
+$('hq').addEventListener('input',hb);$('hk').addEventListener('change',hb);
 
 // ---- SAT
 function sat(){const m=me(),x=s=>Math.max(0,Math.min(100,(s-400)/12)),v=m.sat;
@@ -146,7 +154,7 @@ $('acts').innerHTML=S.acts.map(a=>`<div class="item"><div><div><h3>${esc(a.name)
 
 function render(){const L=labels();['l10','l11','l12a','l12'].forEach((i,j)=>$(i).textContent=L[j]);
 $('sysnote').textContent=S.sys=='anh'?'Chỉ dùng để so với RMIT và các trường xét GPA. Sydney và SMU xét A-Level hoặc IB. RMIT ghi lớp 10, 11, 12; ở đây tạm tính lớp 11, 12, 13 là tương đương.':'Sydney xét GPA cả năm lớp 12. RMIT xét ba năm theo tỷ lệ 30, 30, 40, Toán cũng vậy.';
-goal();schools();cal();cmp();sat();docs();count()}
+goal();schools();cal();cmp();hb();sat();docs();count()}
 function fill(){for(const k of FIELDS)if($(k)&&document.activeElement!==$(k))$(k).value=S[k]??'';valid()}
 function valid(){const bad=[];document.querySelectorAll('#scores input[data-r]').forEach(e=>{const x=Number.isNaN(parse(e));e.setAttribute('aria-invalid',x);if(x)bad.push(e)});
 const e=bad[0];$('ferr').textContent=e?(([a,b,s])=>`${e.closest('label').textContent.trim()}: nhập từ ${a} đến ${b}`+(s?`, bước ${f(+s)}`:'')+'.')(e.dataset.r.split(',')):''}
@@ -158,8 +166,8 @@ $('ps').addEventListener('input',e=>{S.ps=e.target.value;count();save('ps')});
 $('q').addEventListener('input',cmp);$('fst').addEventListener('change',cmp);
 $('docs').addEventListener('change',e=>{const k=e.target.dataset.doc;if(k){S.docs={...S.docs,[k]:e.target.checked};save('docs');docs()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.c){const p=b.parentNode.id;if(p=='grp'){cur=d.c;cmp()}else if(p=='tg'){tg=d.c;tests()}else if(p=='dg'){dg=d.c;docs()}else{cg=d.c;cal()}[...$(p).children].find(x=>x.dataset.c==d.c)?.focus()}
-if(d.pin){const box=b.closest('#pins')?'pins':'cmp';S.pins=S.pins.includes(d.pin)?S.pins.filter(x=>x!=d.pin):[...S.pins,d.pin];save('pins');cmp();[...$(box).querySelectorAll('[data-pin]')].find(x=>x.dataset.pin==d.pin)?.focus()}
+if(d.c){const p=b.parentNode.id;if(p=='grp'){cur=d.c;cmp()}else if(p=='hg'){hg=d.c;hb()}else if(p=='tg'){tg=d.c;tests()}else if(p=='dg'){dg=d.c;docs()}else{cg=d.c;cal()}[...$(p).children].find(x=>x.dataset.c==d.c)?.focus()}
+if(d.pin){const box=b.closest('#pins')?'pins':b.closest('#hb')?'hb':'cmp';S.pins=S.pins.includes(d.pin)?S.pins.filter(x=>x!=d.pin):[...S.pins,d.pin];save('pins');cmp();hb();[...$(box).querySelectorAll('[data-pin]')].find(x=>x.dataset.pin==d.pin)?.focus()}
 if(d.del){S.custom=S.custom.filter(x=>x.id!=d.del);S.pins=S.pins.filter(x=>x!=d.del);if(!S.custom.length&&cur=='Tự thêm')cur='Tất cả';save('custom');save('pins');cmp()}
 if(d.rm){removed=S.acts.find(a=>a.id==d.rm);S.acts=S.acts.filter(a=>a.id!=d.rm);if(editing==d.rm)stop();$('undo').hidden=false;save('acts');docs()}
 if(d.ed){const a=S.acts.find(a=>a.id==d.ed);editing=a.id;['name','role','time','proof'].forEach(k=>$('a-'+k).value=a[k]||'');$('asave').textContent='Lưu thay đổi';$('a-name').focus()}});
@@ -173,7 +181,7 @@ document.addEventListener('input',e=>{if(/^[ac]-/.test(e.target.id))draft({...ls
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);ok('Đã sao chép.')}catch{ok('Trình duyệt chặn sao chép.')}};
 $('copyps').addEventListener('click',()=>copy(S.ps||'',t=>{$('copyps').textContent=t;setTimeout(()=>$('copyps').textContent='Sao chép bản nháp',2000)}));
 $('copysum').addEventListener('click',()=>{const m=me();copy(['Hồ sơ vào đại học, nhập học '+S.cyc,...[...pick(),RM].flatMap(t=>[t.n+': '+STX[status(checks(t,m))],...checks(t,m).map(c=>`  ${c.n}${c.need==null?'':' '+nf(c.need)}: ${gap(c)}`)]),m.sat?'SAT: '+m.sat:'',...Object.entries(DOCALL).map(([k,D])=>`Hồ sơ ${k} còn làm: `+D.filter(x=>!S.docs[x[0]]).map(x=>x[1]).join('; ')),...S.acts.map(a=>'Hoạt động: '+[a.name,a.role,a.time,a.proof].filter(Boolean).join(', '))].filter(Boolean).join('\n'),t=>$('copied').textContent=t)});
-const V=['muc-tieu','so-sanh','sat','bai-thi','ho-so','rmit','lich','tai-khoan'];
+const V=['muc-tieu','so-sanh','hoc-bong','sat','bai-thi','ho-so','rmit','lich','tai-khoan'];
 function route(first){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];V.forEach(v=>$('v-'+v).hidden=v!=h);document.querySelectorAll('nav a').forEach(a=>{const on=a.hash=='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const p=a.parentNode;p.scrollLeft=a.offsetLeft-p.offsetLeft-40}});if(first!==true)scrollTo(0,0)}
 addEventListener('hashchange',route);
 fill();const dr=ls(DK)||{};for(const k in dr)if($(k))$(k).value=dr[k];
