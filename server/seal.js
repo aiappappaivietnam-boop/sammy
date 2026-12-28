@@ -1,5 +1,5 @@
 import {createCipheriv,createDecipheriv,randomBytes,scryptSync} from 'node:crypto';
-// Mọi thứ được mã hóa AES-256-GCM trước khi rời máy chủ, nên Upstash không đọc hay sửa lén được. DATA_KEY chỉ nằm trên Vercel.
+// Mọi thứ được mã hóa AES-256-GCM trước khi rời máy chủ, nên nơi lưu không đọc hay sửa lén được. DATA_KEY chỉ nằm trên Vercel.
 const secret=()=>(process.env.DATA_KEY||'').trim();
 export const hasKey=()=>secret().length>=32;
 let key;const K=()=>key??=scryptSync(secret(),'sammy-uni/v1',32);
