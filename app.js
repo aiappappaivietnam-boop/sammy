@@ -113,11 +113,13 @@ const chips=(a,on)=>a.map(x=>`<button type="button" class="f" data-c="${x}" aria
 function item(t,m,short){const c=checks(t,m),s=status(c),pin=S.pins.includes(t.id);
 return`<div class="item"><div><div><h3>${esc(t.n)} ${t.w?`<span class="tag w">${t.w}</span>`:''}</h3>${c.length?`<div class="sm">${c.map(x=>`${x.n}${x.need==null?'':' '+nf(x.need)}: <span class="${x.ok==null?'':x.ok?'ok':'no'}">${gap(x)}</span>`).join('; ')}</div>`:''}</div><span class="st ${s=='ok'?'ok':s=='no'?'no':'na'}">${STX[s]}</span></div>
 ${short?'':`<div style="display:block">${esc(t.i)} ${link(t.u,'Nguồn')}</div>`}<div class="row"><button type="button" class="q" data-pin="${esc(t.id)}" aria-pressed="${pin}">${pin?'Bỏ theo dõi':'Theo dõi'}</button>${t.own&&!short?`<button type="button" class="q" data-del="${esc(t.id)}">Xóa</button>`:''}</div></div>`}
+// Tên tiếng Việt để tìm được các ngành ghi bằng tiếng Anh.
+const VI=[['Law','luật'],['Commerce','thương mại'],['Economics','kinh tế'],['Business','kinh doanh quản trị'],['Accountancy','kế toán'],['Engineering','kỹ thuật'],['Comput','máy tính công nghệ thông tin'],['Information Systems','hệ thống thông tin'],['Software','phần mềm'],['Psychology','tâm lý'],['Nursing','điều dưỡng'],['Architecture','kiến trúc'],['Design','thiết kế'],['Social Sciences','khoa học xã hội'],['Science','khoa học'],['Arts','nhân văn']];
 function cmp(){const m=me(),A=all(),st=A.map(t=>status(checks(t,m))),n=k=>st.filter(x=>x==k).length;
 $('cmpv').textContent=n('ok')+n('no')?`Đạt mức tối thiểu ở ${n('ok')} mục, còn thiếu điểm ở ${n('no')} mục trong ${A.length} mục.`:`Có ${A.length} mục để so. Nhập điểm ở phần Mục tiêu để xem kết quả.`;
 $('grp').innerHTML=chips(['Tất cả','Sydney','SMU','RMIT','Trường khác','SAT','Điểm chuẩn THPT',...(S.custom.length?['Tự thêm']:[])],cur);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase(),q=norm($('q').value.trim()),w=$('fst').value;
-const L=A.filter((t,i)=>(cur=='Tất cả'||t.g==cur)&&(!w||st[i]==w||(w=='na'&&st[i]=='info'))&&(!q||norm(t.n+' '+t.i).includes(q)));
+const L=A.filter((t,i)=>(cur=='Tất cả'||t.g==cur)&&(!w||st[i]==w||(w=='na'&&st[i]=='info'))&&(!q||norm(t.n+' '+t.i+' '+VI.filter(([k])=>t.n.includes(k)).map(x=>x[1]).join(' ')).includes(q)));
 $('cmp').innerHTML=L.map(t=>item(t,m)).join('')||'<p>Không có mục nào khớp. Thử bỏ bớt bộ lọc.</p>';
 $('pins').innerHTML=S.pins.map(id=>A.find(t=>t.id==id)).filter(Boolean).map(t=>item(t,m,1)).join('')||'<p>Chưa có mục nào. Bấm Theo dõi ở phần <a href="#so-sanh">So sánh</a> để giữ trường hoặc học bổng bạn quan tâm ở đây.</p>'}
 
