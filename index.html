@@ -20,6 +20,8 @@ nav>div{display:flex;align-items:center;gap:24px;max-width:1240px;margin:auto}
 nav b{flex:none;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}nav b svg{width:30px;height:30px}
 nav .tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav a{flex:none;color:var(--mut);text-decoration:none;padding:16px 13px 13px;border-bottom:3px solid transparent;font-weight:500}
+nav #acct{color:var(--on);background:var(--blue);border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+.link{overflow-wrap:anywhere;background:var(--soft);border-radius:8px;padding:12px 14px}
 nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--coral)}
 .hero{color:#fff;position:relative;overflow:hidden;background:var(--deep)}.hero a{color:#fff}
 .hero.big{background:linear-gradient(var(--deep) 0 38%,var(--mid) 68%,var(--dawn) 92%);padding-bottom:0}
@@ -86,7 +88,7 @@ dl{margin:10px 0 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:
 </style></head><body>
 <nav aria-label="Các phần"><div><b><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#1d2db5"/><path d="M4 12 15 7l11 5-11 5z" fill="#fff"/><path d="M9 16v5q6 4 12 0v-5l-6 3z" fill="#ffd9c4"/><path d="M25 13v7" stroke="#ff6f4e" stroke-width="2" stroke-linecap="round"/></svg><span>Sổ tay vào đại học</span></b><div class="tabs">
 <a href="#muc-tieu">Mục tiêu</a><a href="#so-sanh">So sánh</a><a href="#sat">SAT</a><a href="#bai-thi">Bài thi</a><a href="#ho-so">Hồ sơ</a><a href="#rmit">RMIT</a><a href="#lich">Lịch</a>
-</div></div></nav>
+</div><a id="acct" href="#tai-khoan" hidden>Đăng nhập</a></div></nav>
 
 <main>
 <section id="v-muc-tieu"><div class="band hero s w"><div class="in"><div style="padding-bottom:28px"><h1>Mục tiêu: Sydney và SMU</h1><p class="verdict" id="goalv" aria-live="polite"></p></div><svg viewBox="0 0 560 210" aria-hidden="true"><circle cx="284" cy="150" r="92" fill="#ff6f4e"/><circle cx="284" cy="150" r="66" fill="#ffd9c4"/>
@@ -114,7 +116,7 @@ dl{margin:10px 0 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:
 <details><summary>Thêm điểm thi trong nước</summary><div class="g">
 <label>Thi THPT, tổng /30<input id="thpt" inputmode="decimal" data-r="0,30"></label><label>HSA /150<input id="hsa" inputmode="numeric" data-r="0,150"></label></div>
 </details>
-<p class="err" id="ferr" role="alert"></p><p class="sm" id="saved" style="margin:0"></p>
+<p class="err" id="ferr" role="alert"></p><p class="sm" id="saved" aria-live="polite" style="margin:0"></p>
 </form>
 <div style="display:grid;gap:28px"><div class="box"><h2>University of Sydney</h2><label>Ngành<select id="syc"></select></label><div id="syr" aria-live="polite"></div></div>
 <div class="box"><h2>Singapore Management University</h2><label>Ngành<select id="smc"></select></label><div id="smr" aria-live="polite"></div></div></div></div>
@@ -145,7 +147,7 @@ dl{margin:10px 0 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:
 
 <section id="v-ho-so" hidden><div class="band hero s"><div class="in"><div><h1>Hồ sơ cần chuẩn bị</h1><p class="verdict" id="docv"></p></div><svg viewBox="14 10 172 166" aria-hidden="true"><ellipse cx="100" cy="166" rx="78" ry="7" fill="#0f1870"/><path d="M28 52q0-8 8-8h42l12 14h74q8 0 8 8v88H28z" fill="#6f84ff"/><g transform="rotate(5 110 80)"><rect x="56" y="22" width="96" height="110" rx="4" fill="#fff"/><path d="M70 42h44M70 58h66M70 72h58" stroke="#6f84ff" stroke-width="5" stroke-linecap="round"/></g><path d="M20 84h154q8 0 7 8l-9 66q-1 6-8 6H38q-7 0-8-6L20 84z" fill="#ff6f4e"/><path d="M20 84h154q8 0 7 8l-1 6H22z" fill="#ffd9c4" opacity=".5"/><circle cx="100" cy="126" r="20" fill="#fff"/><path d="m91 126 7 8 13-15" stroke="#0f1870" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div class="band"><div class="in"><div class="row" id="dg" style="margin-bottom:20px"></div><div class="two" style="margin-top:0"><div><h2>Giấy tờ và bài nộp</h2><div id="docs"></div></div>
-<div><h2>Bài luận cá nhân</h2><p class="sm">SMU cần bài luận khi xin học bổng. RMIT yêu cầu tiếng Anh, 300 đến 500 từ: ngành chọn và mục tiêu, kiến thức liên quan, vì sao xứng đáng, ví dụ về khả năng lãnh đạo.</p><label for="ps">Bản nháp</label><textarea id="ps"></textarea><p id="pscount" class="st" style="margin-top:8px"></p><button type="button" id="copyps" class="f">Sao chép bản nháp</button></div></div>
+<div><h2>Bài luận cá nhân</h2><p class="sm">SMU cần bài luận khi xin học bổng. RMIT yêu cầu tiếng Anh, 300 đến 500 từ: ngành chọn và mục tiêu, kiến thức liên quan, vì sao xứng đáng, ví dụ về khả năng lãnh đạo.</p><label for="ps">Bản nháp</label><textarea id="ps"></textarea><p id="pscount" class="st" style="margin-top:8px"></p><p class="sm" id="saved2" style="margin:0 0 8px"></p><button type="button" id="copyps" class="f">Sao chép bản nháp</button></div></div>
 <h2 style="margin-top:44px">Hoạt động cho portfolio</h2><p class="sm">Dùng cho học bổng SMU và RMIT: lãnh đạo, tình nguyện, việc làm, giải thưởng.</p><div id="acts"></div>
 <form id="aform" style="margin-top:16px"><div class="g"><label>Hoạt động hoặc giải<input id="a-name" required maxlength="160"></label><label>Vai trò<input id="a-role" maxlength="160"></label><label>Thời gian<input id="a-time" maxlength="60"></label><label>Kết quả, bằng chứng<input id="a-proof" maxlength="300"></label></div><div class="row" style="margin-top:12px"><button id="asave">Thêm hoạt động</button><button type="button" class="q" id="undo" hidden>Hoàn tác xóa</button></div></form>
 <div id="rafter"><h2 style="margin-top:44px">Sau khi RMIT chọn</h2><p>Điểm học kỳ 2 năm cuối phải từ 9,0. Gửi kết quả tốt nghiệp hoặc kết quả A-Level, IB trước hạn trong lịch. Khi học tại RMIT, giữ GPA tích lũy từ 2,0 và học đủ 36 tín chỉ mỗi học kỳ. Mỗi người chỉ giữ một học bổng học phí, theo <a href="https://www.rmit.edu.vn/assets/vn/en/assets-for-production/documents/pdfs/study-at-rmit/scholarships/english-pdf/rmit-university-vietnam-scholarship-terms-and-conditions.pdf">điều khoản học bổng</a>.</p></div>
@@ -160,7 +162,9 @@ dl{margin:10px 0 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:
 
 <section id="v-lich" hidden><div class="band hero s"><div class="in"><div><h1>Lịch chuẩn bị</h1><p class="verdict" id="calv"></p></div><svg viewBox="14 10 172 166" aria-hidden="true"><rect x="41" y="37" width="130" height="126" rx="10" fill="#0f1870"/><rect x="34" y="30" width="130" height="126" rx="10" fill="#fff"/><path d="M34 62V40q0-10 10-10h110q10 0 10 10v22z" fill="#ff6f4e"/><path d="M64 20v22M134 20v22" stroke="#ffd9c4" stroke-width="8" stroke-linecap="round"/><rect x="48" y="76" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="75" y="76" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="102" y="76" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="129" y="76" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="48" y="101" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="75" y="101" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="102" y="101" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="129" y="101" width="19" height="17" rx="3" fill="#ff6f4e"/><rect x="48" y="126" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="75" y="126" width="19" height="17" rx="3" fill="#ffd9c4"/><rect x="102" y="126" width="19" height="17" rx="3" fill="#dfe3ff"/><rect x="129" y="126" width="19" height="17" rx="3" fill="#ffd9c4"/></svg></div></div>
 <div class="band"><div class="in"><div class="row" id="cg" style="margin-bottom:16px"></div><div id="cal"></div></div></div></section>
+<section id="v-tai-khoan" hidden><div class="band hero s"><div class="in"><div><h1>Tài khoản</h1><p class="verdict" id="acv"></p></div><svg viewBox="14 10 172 166" aria-hidden="true"><path d="M100 24 160 44v48q0 46-60 70-60-24-60-70V44z" fill="#0f1870"/><path d="M94 18 154 38v48q0 46-60 70-60-24-60-70V38z" fill="#fff"/><path d="M94 18 154 38v48q0 46-60 70z" fill="#ffd9c4"/><circle cx="94" cy="76" r="17" fill="#ff6f4e"/><path d="M86 84h16l6 34H80z" fill="#ff6f4e"/></svg></div></div>
+<div class="band"><div class="in" id="acb" style="max-width:760px"></div></div></section>
 </main>
 <footer class="band" style="border-top:1px solid var(--line)"><div class="in sm"><p>Số liệu tra ngày 28/12/2026. Đạt mức tối thiểu chưa có nghĩa là trúng tuyển. Luôn kiểm lại trang chính thức trước khi nộp.</p></div></footer>
-<script src="data.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="app.js"></script><script src="account.js"></script>
 </body></html>

@@ -6,6 +6,15 @@ Trang tĩnh giúp học sinh so điểm với yêu cầu của University of Syd
 - `app.js`: tính điểm, so sánh, lưu dữ liệu
 - `data.js`: điều kiện, học bổng, bài thi, lịch và link nguồn (tra ngày 28/12/2026)
 
-Không cần bước build. Chạy thử: `python3 -m http.server`, rồi mở `http://localhost:8000`.
+- `account.js`: đăng nhập bằng khóa của máy (passkey) và lưu điểm vào tài khoản
+- `api/app.js`, `server/`: máy chủ xác thực, phiên và lưu dữ liệu; `api/ping.js` giữ cơ sở dữ liệu miễn phí khỏi bị xóa vì không dùng
 
-Điểm người dùng nhập chỉ lưu trong trình duyệt của họ (`localStorage`), không gửi lên máy chủ và không nằm trong mã nguồn.
+Không cần bước build. Xem giao diện: `python3 -m http.server`, rồi mở `http://localhost:8000`.
+
+## Đăng nhập
+
+Chỉ bật khi dự án Vercel có cơ sở dữ liệu Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Chưa có thì điểm chỉ lưu trong trình duyệt.
+
+- Tài khoản phụ huynh đầu tiên được tạo ở `/#cai-dat` bằng `SETUP_CODE` (từ 12 ký tự, đặt trên Vercel, dùng một lần). Mất hết khóa thì đổi `SETUP_CODE`, deploy lại rồi tạo khóa mới.
+- Người khác chỉ vào được bằng link mời dùng một lần. Không có đăng ký công khai.
+- Khóa bí mật và dữ liệu cá nhân không bao giờ được đưa vào repo này.

@@ -5,12 +5,15 @@ const f1=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDig
 const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
 const KEY='sotay-dh',DK='sotay-dh-draft';
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const draft=v=>{if(!cloud)ls(DK,v)};
 const FIELDS=['cyc','sys','g10','g11','g12a','g12','math','iL','iR','iW','iS','idate','sRW','sM','al','ib','thpt','hsa','ps','syc','smc'];
-let S={cyc:'2029',sys:'anh',syc:'com',smc:'bus',docs:{},acts:[],pins:[],custom:[],...ls(KEY)},doc=null,touched={},timer=0,busy=false,dirty=false,editing=null,removed=null;
+const BASE=()=>({cyc:'2029',sys:'anh',syc:'com',smc:'bus',docs:{},acts:[],pins:[],custom:[]});
+let S={...BASE(),...ls(KEY)},cloud=null,doc=null,touched={},timer=0,busy=false,dirty=false,editing=null,removed=null;
 
 // ---- lưu trữ
-const say=t=>$('saved').textContent=t;
-function save(k){touched[k]=1;ls(KEY,S);dirty=true;if(doc){say('Đang lưu…');clearTimeout(timer);timer=setTimeout(push,700)}else say('Đã lưu trên trình duyệt này.')}
+const say=t=>{for(const i of['saved','saved2'])$(i).textContent=t};
+// cloud: trang có đăng nhập (account.js). Khi đó điểm không được ghi vào trình duyệt.
+function save(k){touched[k]=1;if(cloud)return cloud(k);ls(KEY,S);dirty=true;if(doc){say('Đang lưu…');clearTimeout(timer);timer=setTimeout(push,700)}else say('Đã lưu trên trình duyệt này.')}
 async function push(){if(busy||!dirty||!doc)return;busy=true;dirty=false;try{await doc.set(JSON.parse(JSON.stringify(S)));say('Đã lưu vào tài khoản của bạn, chỉ bạn xem được.')}catch{dirty=true;say('Chưa lưu được vào tài khoản. Điểm vẫn còn trên trình duyệt này.')}busy=false;if(dirty&&!$('saved').textContent.startsWith('Chưa'))push()}
 async function connect(){try{const use=window.claude?.use;if(!use)return;const[db,user]=await Promise.all([use('db'),use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const d=db.doc('data/users/'+id+'/sotay');const s=await d.get();
 if(s.metadata?.fromCache){say('Đang ngoại tuyến. Thay đổi chỉ lưu trên trình duyệt này.');return}
@@ -158,19 +161,24 @@ if(d.pin){const box=b.closest('#pins')?'pins':'cmp';S.pins=S.pins.includes(d.pin
 if(d.del){S.custom=S.custom.filter(x=>x.id!=d.del);S.pins=S.pins.filter(x=>x!=d.del);if(!S.custom.length&&cur=='Tự thêm')cur='Tất cả';save('custom');save('pins');cmp()}
 if(d.rm){removed=S.acts.find(a=>a.id==d.rm);S.acts=S.acts.filter(a=>a.id!=d.rm);if(editing==d.rm)stop();$('undo').hidden=false;save('acts');docs()}
 if(d.ed){const a=S.acts.find(a=>a.id==d.ed);editing=a.id;['name','role','time','proof'].forEach(k=>$('a-'+k).value=a[k]||'');$('asave').textContent='Lưu thay đổi';$('a-name').focus()}});
-function stop(){editing=null;$('aform').reset();$('asave').textContent='Thêm hoạt động';ls(DK,{})}
+function stop(){editing=null;$('aform').reset();$('asave').textContent='Thêm hoạt động';draft({})}
 $('undo').addEventListener('click',()=>{if(removed){S.acts=[...S.acts,removed];removed=null;save('acts');docs()}$('undo').hidden=true});
 $('aform').addEventListener('submit',e=>{e.preventDefault();const a={id:editing||'a'+Date.now()};['name','role','time','proof'].forEach(k=>a[k]=$('a-'+k).value.trim());if(!a.name)return;S.acts=editing?S.acts.map(x=>x.id==editing?a:x):[...S.acts,a];stop();save('acts');docs()});
 $('cform').addEventListener('submit',e=>{e.preventDefault();const r={};let err='';for(const k of['g12','ielts','band','sat']){const v=parse($('c-'+k));if(Number.isNaN(v))err=`${$('c-'+k).closest('label').textContent.trim()}: giá trị không hợp lệ.`;else if(v!=null)r[k]=v}
 const u=$('c-url').value.trim(),n=$('c-name').value.trim();if(u&&!/^https:\/\//.test(u))err='Link cần bắt đầu bằng https://';if(!n)err='Nhập tên trường hoặc học bổng.';if(!err&&!Object.keys(r).length)err='Điền ít nhất một điều kiện điểm.';$('cerr').textContent=err;if(err)return;
-S.custom=[{id:'c'+Date.now(),n,u,r},...S.custom];e.target.reset();ls(DK,{});cur='Tự thêm';save('custom');cmp();$('grp').scrollIntoView({block:'center'})});
-document.addEventListener('input',e=>{if(/^[ac]-/.test(e.target.id))ls(DK,{...ls(DK),[e.target.id]:e.target.value})});
+S.custom=[{id:'c'+Date.now(),n,u,r},...S.custom];e.target.reset();draft({});cur='Tự thêm';save('custom');cmp();$('grp').scrollIntoView({block:'center'})});
+document.addEventListener('input',e=>{if(/^[ac]-/.test(e.target.id))draft({...ls(DK),[e.target.id]:e.target.value})});
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);ok('Đã sao chép.')}catch{ok('Trình duyệt chặn sao chép.')}};
 $('copyps').addEventListener('click',()=>copy(S.ps||'',t=>{$('copyps').textContent=t;setTimeout(()=>$('copyps').textContent='Sao chép bản nháp',2000)}));
 $('copysum').addEventListener('click',()=>{const m=me();copy(['Hồ sơ vào đại học, nhập học '+S.cyc,...[...pick(),RM].flatMap(t=>[t.n+': '+STX[status(checks(t,m))],...checks(t,m).map(c=>`  ${c.n}${c.need==null?'':' '+nf(c.need)}: ${gap(c)}`)]),m.sat?'SAT: '+m.sat:'',...Object.entries(DOCALL).map(([k,D])=>`Hồ sơ ${k} còn làm: `+D.filter(x=>!S.docs[x[0]]).map(x=>x[1]).join('; ')),...S.acts.map(a=>'Hoạt động: '+[a.name,a.role,a.time,a.proof].filter(Boolean).join(', '))].filter(Boolean).join('\n'),t=>$('copied').textContent=t)});
-const V=['muc-tieu','so-sanh','sat','bai-thi','ho-so','rmit','lich'];
+const V=['muc-tieu','so-sanh','sat','bai-thi','ho-so','rmit','lich','tai-khoan'];
 function route(first){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];V.forEach(v=>$('v-'+v).hidden=v!=h);document.querySelectorAll('nav a').forEach(a=>{const on=a.hash=='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const p=a.parentNode;p.scrollLeft=a.offsetLeft-p.offsetLeft-40}});if(first!==true)scrollTo(0,0)}
 addEventListener('hashchange',route);
 fill();const dr=ls(DK)||{};for(const k in dr)if($(k))$(k).value=dr[k];
-render();tests();route(true);connect();
+render();tests();route(true);
+globalThis.SOTAY={say,esc,get:()=>S,local:()=>ls(KEY),base:BASE,
+clear(){try{localStorage.removeItem(KEY);localStorage.removeItem(DK)}catch{}},
+cloud(f){cloud=f},keep(){ls(KEY,S)},
+set(s){S={...BASE(),...s};removed=null;$('undo').hidden=true;fill();render()}};
+if(window.claude)connect();
 }
