@@ -13,8 +13,9 @@ Không cần bước build. Xem giao diện: `python3 -m http.server`, rồi m�
 
 ## Đăng nhập
 
-Chỉ bật khi dự án Vercel có cơ sở dữ liệu Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Chưa có thì điểm chỉ lưu trong trình duyệt.
+Chỉ bật khi dự án Vercel có cơ sở dữ liệu Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`) và biến `DATA_KEY`. Chưa có thì điểm chỉ lưu trong trình duyệt.
 
 - Tài khoản phụ huynh đầu tiên được tạo ở `/#cai-dat` bằng `SETUP_CODE` (từ 12 ký tự, đặt trên Vercel, dùng một lần). Mất hết khóa thì đổi `SETUP_CODE`, deploy lại rồi tạo khóa mới.
 - Người khác chỉ vào được bằng link mời dùng một lần. Không có đăng ký công khai.
+- Mọi điểm, phiên và khóa công khai được mã hóa AES-256-GCM bằng `DATA_KEY` trước khi ghi vào Redis. Tạo khóa ở `/#tao-khoa`. Đổi hay mất `DATA_KEY` là mất dữ liệu.
 - Khóa bí mật và dữ liệu cá nhân không bao giờ được đưa vào repo này.

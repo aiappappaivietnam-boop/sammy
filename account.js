@@ -2,7 +2,7 @@
 if(!window.claude){
 const $=i=>document.getElementById(i),{say,esc}=SOTAY;
 const ROLE={parent:'Phụ huynh',student:'Học sinh'};
-const ERR={slow:'Thử quá nhiều lần. Đợi 15 phút rồi thử lại.',login:'Phiên đăng nhập đã hết. Hãy đăng nhập lại.',nocode:'Trang chưa có mã cài đặt, hoặc mã ngắn hơn 12 ký tự. Kiểm tra SETUP_CODE trên Vercel.',badcode:'Mã cài đặt không đúng.',usedcode:'Mã này đã dùng rồi. Muốn tạo khóa mới, hãy đổi SETUP_CODE trên Vercel.',badinvite:'Link mời đã dùng hoặc đã hết hạn. Hãy nhờ phụ huynh tạo link mới.',expired:'Đã quá 5 phút. Hãy bấm lại.',badkey:'Không xác nhận được khóa. Hãy thử lại.',unknown:'Khóa này không còn quyền vào tài khoản. Hãy nhờ phụ huynh tạo link mời.',last:'Đây là khóa cuối cùng của phụ huynh nên không gỡ được. Hãy thêm máy khác trước.',net:'Không kết nối được. Kiểm tra mạng rồi thử lại.',cancel:'Bạn đã hủy, hoặc máy chờ quá lâu.',have:'Máy này đã có khóa. Hãy bấm Đăng nhập.',nokey:'Trình duyệt này không hỗ trợ khóa đăng nhập. Hãy mở trang bằng Chrome, Safari hoặc Edge, không mở trong Zalo hay Facebook.'};
+const ERR={key:'Không giải mã được dữ liệu. Kiểm tra DATA_KEY trên Vercel có bị đổi không.',slow:'Thử quá nhiều lần. Đợi 15 phút rồi thử lại.',login:'Phiên đăng nhập đã hết. Hãy đăng nhập lại.',nocode:'Trang chưa có mã cài đặt, hoặc mã ngắn hơn 12 ký tự. Kiểm tra SETUP_CODE trên Vercel.',badcode:'Mã cài đặt không đúng.',usedcode:'Mã này đã dùng rồi. Muốn tạo khóa mới, hãy đổi SETUP_CODE trên Vercel.',badinvite:'Link mời đã dùng hoặc đã hết hạn. Hãy nhờ phụ huynh tạo link mới.',expired:'Đã quá 5 phút. Hãy bấm lại.',badkey:'Không xác nhận được khóa. Hãy thử lại.',unknown:'Khóa này không còn quyền vào tài khoản. Hãy nhờ phụ huynh tạo link mời.',last:'Đây là khóa cuối cùng của phụ huynh nên không gỡ được. Hãy thêm máy khác trước.',net:'Không kết nối được. Kiểm tra mạng rồi thử lại.',cancel:'Bạn đã hủy, hoặc máy chờ quá lâu.',have:'Máy này đã có khóa. Hãy bấm Đăng nhập.',nokey:'Trình duyệt này không hỗ trợ khóa đăng nhập. Hãy mở trang bằng Chrome, Safari hoặc Edge, không mở trong Zalo hay Facebook.'};
 let on=false,role=null,ver=0,stamp=null,mode='in',token='',msg='',list=null,link='',old=null,working=false,ask='';
 let touched=new Set(),timer=0,busy=false;
 
@@ -60,6 +60,7 @@ const EV={login:'đăng nhập',add:'thêm khóa',invite:'tạo link mời',revo
 function draw(){$('acct').hidden=!on;$('acct').textContent=role?'Tài khoản':'Đăng nhập';
 $('acv').textContent=!on?'Trang chưa bật đăng nhập.':role?`Đang vào với vai ${ROLE[role].toLowerCase()}.`:mode=='setup'?'Tạo tài khoản phụ huynh.':mode=='join'?'Nhận lời mời.':'Đăng nhập để lưu điểm và xem trên mọi máy.';
 const er=`<p class="err" role="alert">${esc(msg)}</p>`;let h='';
+if(mode=='key'){$('acv').textContent='Tạo khóa mã hóa.';h=`<h2>Khóa mã hóa dữ liệu</h2><p>Khóa vừa được tạo ngẫu nhiên ngay trên máy này và không gửi đi đâu. Hãy sao chép cả dòng, rồi dán vào ô Key ở trang Environment Variables trên Vercel.</p><p class="link" id="lk">${link}</p><p>${btn('copy','Sao chép cả dòng')}</p>${msg?`<p role="status">${esc(msg)}</p>`:''}<p>Đừng gửi khóa này cho ai. Khi đã lưu trên Vercel thì đừng đổi hay xóa, vì mất khóa là mất hết điểm đã lưu.</p>`;return $('acb').innerHTML=h}
 if(on&&!role){
 if(mode=='setup')h=`<h2>Tạo khóa đầu tiên cho phụ huynh</h2><p>Nhập mã cài đặt bạn đã đặt trên Vercel. Mỗi mã chỉ dùng được một lần.</p><form id="sf"><input hidden autocomplete="username" value="Phụ huynh"><label>Mã cài đặt<input id="code" type="password" autocomplete="off" required></label><p style="margin-top:14px">${btn('setup','Tạo khóa trên máy này').replace('type="button"','type="submit"')}</p></form>${er}`;
 else if(mode=='join')h=`<h2>Tạo khóa trên máy này</h2><p>Máy sẽ hỏi vân tay, khuôn mặt hoặc mã PIN. Bạn không cần đặt mật khẩu.</p><p>${btn('join','Tạo khóa')}</p>${er}`;
@@ -81,7 +82,7 @@ async setup(){const code=$('code').value;enter(await register(await api('setup-s
 async join(){const t=token;enter(await register(await api('join-start',{token:t})));token=''},
 async 'inv-student'(){link=(await strict('invite',{role:'student'})).url;ask='student';devices()},
 async 'inv-me'(){link=(await strict('invite',{role})).url;ask='me';devices()},
-async copy(){try{await navigator.clipboard.writeText(link);msg='Đã sao chép link.'}catch{getSelection().selectAllChildren($('lk'));msg='Hãy giữ vào link để sao chép.'}},
+async copy(){try{await navigator.clipboard.writeText(link);msg='Đã sao chép.'}catch{getSelection().selectAllChildren($('lk'));msg='Hãy giữ vào link để sao chép.'}},
 async rev(b){const id=b.dataset.id;if(ask!=id){ask=id;return}ask='';await strict('revoke',{id});const r=await api('me');if(!r.role)return leave();await devices()},
 async import(){const s=SOTAY.get(),l=pick(old,Object.keys(old).filter(k=>!empty(old[k])));SOTAY.set({...s,...l});for(const k in l)touched.add(k);await flush();if(touched.size)throw fail('net');SOTAY.clear();old=null},
 async drop(){SOTAY.clear();old=null},
@@ -91,11 +92,11 @@ $('acb').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 $('acb').addEventListener('submit',e=>{e.preventDefault();run('setup')});
 
 // Mã mời nằm sau dấu # nên không gửi lên máy chủ, và được xóa khỏi thanh địa chỉ ngay.
-function hash(){const h=location.hash;if(h.startsWith('#moi=')){token=h.slice(5);mode='join'}else if(h=='#cai-dat')mode='setup';else return;
+function hash(){const h=location.hash;if(h.startsWith('#moi=')){token=h.slice(5);mode='join'}else if(h=='#cai-dat')mode='setup';else if(h=='#tao-khoa'){mode='key';link='DATA_KEY='+enc(crypto.getRandomValues(new Uint8Array(32)))}else return;
 history.replaceState(null,'','#tai-khoan');dispatchEvent(new Event('hashchange'));draw()}
 addEventListener('hashchange',hash);hash();
 (async()=>{let r;try{r=await api('me')}catch(e){r={on:false,down:1}}
-if(!r.on){SOTAY.cloud(null);draw();if(r.down)$('acv').textContent=ERR.net;if(held.length)SOTAY.keep();return}
+if(!r.on){SOTAY.cloud(null);draw();if(r.down&&mode!='key')$('acv').textContent=ERR.net;if(held.length)SOTAY.keep();return}
 on=true;for(const k of held)touched.add(k);
-if(r.role&&mode!='join')enter(r);else{if(r.role)role=null;say('Chưa đăng nhập nên điểm chưa được lưu.');draw()}})();
+if(r.role&&mode!='join'&&mode!='key')enter(r);else{if(r.role)role=null;say('Chưa đăng nhập nên điểm chưa được lưu.');draw()}})();
 }
