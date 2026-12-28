@@ -6,7 +6,7 @@ const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank"
 const KEY='sotay-dh',DK='sotay-dh-draft';
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const FIELDS=['cyc','sys','g10','g11','g12a','g12','math','iL','iR','iW','iS','idate','sRW','sM','al','ib','thpt','hsa','ps','syc','smc'];
-let S={cyc:'2028',sys:'anh',syc:'com',smc:'bus',docs:{},acts:[],pins:[],custom:[],...ls(KEY)},doc=null,touched={},timer=0,busy=false,dirty=false,editing=null,removed=null;
+let S={cyc:'2029',sys:'anh',syc:'com',smc:'bus',docs:{},acts:[],pins:[],custom:[],...ls(KEY)},doc=null,touched={},timer=0,busy=false,dirty=false,editing=null,removed=null;
 
 // ---- lưu trữ
 const say=t=>$('saved').textContent=t;
