@@ -17,6 +17,7 @@ export const get=async k=>(await one`SELECT v FROM app_kv WHERE k=${k} AND (exp 
 export const put=(k,v,sec)=>q`INSERT INTO app_kv(k,v,exp) VALUES(${k},${v},now()+make_interval(secs=>${sec})) ON CONFLICT(k) DO UPDATE SET v=excluded.v,exp=excluded.exp`;
 export const touch=(k,sec)=>q`UPDATE app_kv SET exp=now()+make_interval(secs=>${sec}) WHERE k=${k}`;
 export const del=k=>q`DELETE FROM app_kv WHERE k=${k}`;
+export const delSessions=()=>q`DELETE FROM app_kv WHERE k LIKE 's:%'`;
 export const take=async k=>(await one`DELETE FROM app_kv WHERE k=${k} AND exp>now() RETURNING v`)?.v??null;
 export const once=async(k,v)=>{await q`INSERT INTO app_kv(k,v) VALUES(${k},${v}) ON CONFLICT DO NOTHING`;return get(k)};
 export const hit=async(k,sec)=>(await one`INSERT INTO app_kv AS t(k,v,n,exp) VALUES(${k},'',1,now()+make_interval(secs=>${sec})) ON CONFLICT(k) DO UPDATE SET n=CASE WHEN t.exp>now() THEN t.n+1 ELSE 1 END,exp=CASE WHEN t.exp>now() THEN t.exp ELSE excluded.exp END RETURNING n`).n;
